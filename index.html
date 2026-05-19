@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeep® Vehicle Advisor — Powered by Agentforce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --red: #D9381E;
+  --dark: #111111;
+  --mid: #2E2E2E;
+  --steel: #555;
+  --mist: #F5F4F2;
+  --border: #E0DDD8;
+  --sf-blue: #00A1E0;
+  --font: 'Barlow', sans-serif;
+  --font-cond: 'Barlow Condensed', sans-serif;
+}
+
+html, body { height: 100%; font-family: var(--font); background: var(--dark); color: var(--dark); }
+
+/* ── Nav ── */
+nav {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px; height: 60px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.75) 0%, transparent 100%);
+}
+.nav-logo {
+  font-family: var(--font-cond); font-size: 26px; font-weight: 800;
+  color: white; letter-spacing: 5px; text-decoration: none;
+}
+.nav-right { display: flex; align-items: center; gap: 20px; }
+.nav-link { font-size: 12px; color: rgba(255,255,255,0.8); text-decoration: none; letter-spacing: .06em; text-transform: uppercase; }
+.nav-link:hover { color: white; }
+.af-pill {
+  font-size: 10px; padding: 4px 12px;
+  border: 1px solid var(--sf-blue); border-radius: 20px;
+  color: var(--sf-blue); letter-spacing: .05em;
+  display: flex; align-items: center; gap: 5px;
+}
+.af-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sf-blue); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+/* ── Hero ── */
+.hero {
+  height: 100vh; position: relative;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('https://www.jeep.com/content/dam/fca-brands/na/jeep/en_us/bhp/hero/march-2026/revision/my26-jeep-bhp-hero-main-inc-wrangler-spring-desktop.jpg');
+  background-size: cover; background-position: center 30%;
+  opacity: 0; transition: opacity 0.8s;
+}
+.hero-bg-fallback {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #1a1a2e 0%, #2d1f0e 40%, #111 100%);
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.4) 55%, rgba(0,0,0,0.1) 100%);
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 1100px; width: 100%; padding: 0 40px;
+}
+.hero-eyebrow {
+  font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(255,255,255,0.55); margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.hero-eyebrow::before {
+  content: ''; display: inline-block;
+  width: 28px; height: 1px; background: var(--red);
+}
+.hero-headline {
+  font-family: var(--font-cond); font-size: 62px; font-weight: 800;
+  color: white; line-height: 1.0; letter-spacing: .01em; margin-bottom: 18px;
+}
+.hero-headline em { color: var(--red); font-style: normal; }
+.hero-sub {
+  font-size: 15px; color: rgba(255,255,255,0.72); line-height: 1.65;
+  max-width: 420px; margin-bottom: 32px;
+}
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--red); color: white;
+  font-family: var(--font-cond); font-size: 14px; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase;
+  padding: 14px 28px; border: none; cursor: pointer; border-radius: 2px;
+  transition: background .15s, transform .1s;
+}
+.hero-cta:hover { background: #c0301a; transform: translateY(-1px); }
+.hero-cta svg { width: 16px; height: 16px; }
+
+/* ── How it works strip ── */
+.how-strip {
+  position: relative; z-index: 2;
+  max-width: 1100px; width: 100%; padding: 0 40px;
+  margin-top: 52px; display: flex;
+}
+.how-item {
+  flex: 1; display: flex; align-items: flex-start; gap: 12px;
+  padding: 18px 20px; border-left: 1px solid rgba(255,255,255,0.12);
+}
+.how-item:first-child { border-left: none; }
+.how-num {
+  font-family: var(--font-cond); font-size: 28px; font-weight: 800;
+  color: var(--red); line-height: 1; flex-shrink: 0;
+}
+.how-text h4 { font-size: 13px; font-weight: 600; color: white; margin-bottom: 3px; }
+.how-text p { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.5; }
+
+/* ── Footer ── */
+.hero-footer {
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 3;
+  padding: 14px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 100%);
+}
+.hero-footer-note { font-size: 10px; color: rgba(255,255,255,0.35); }
+.powered-by { display: flex; align-items: center; gap: 7px; font-size: 10px; color: rgba(255,255,255,0.45); }
+.powered-by strong { color: var(--sf-blue); font-weight: 600; }
+
+/* ── Override Agentforce chat button position ── */
+.embeddedServiceHelpButton .helpButton .uiButton {
+  background-color: var(--red) !important;
+  font-family: var(--font-cond) !important;
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-bg-fallback"></div>
+  <div class="hero-bg" id="hero-bg"></div>
+  <div class="hero-overlay"></div>
+
+  <nav>
+    <a class="nav-logo" href="#">JEEP</a>
+    <div class="nav-right">
+      <a class="nav-link" href="#">Vehicles</a>
+      <a class="nav-link" href="#">Build & Price</a>
+      <a class="nav-link" href="#">Find a Dealer</a>
+      <div class="af-pill">
+        <span class="af-dot"></span>
+        Powered by Agentforce
+      </div>
+    </div>
+  </nav>
+
+  <div style="position:relative;z-index:2;width:100%;max-width:1100px;padding:0 40px;display:flex;flex-direction:column;">
+    <div class="hero-content" style="padding:0;max-width:100%;">
+      <div class="hero-eyebrow">AI-Powered Vehicle Advisor</div>
+      <h1 class="hero-headline">
+        Find your<br><em>perfect Jeep</em><br>in minutes.
+      </h1>
+      <p class="hero-sub">
+        Describe your life — the trails, the family, the commute. Our AI advisor asks the right questions and matches you to the right model.
+      </p>
+      <button class="hero-cta" onclick="openChat()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+        </svg>
+        Start a conversation
+      </button>
+    </div>
+
+    <div class="how-strip" style="padding:0;margin-top:52px;">
+      <div class="how-item" style="border-left:none;">
+        <div class="how-num">1</div>
+        <div class="how-text">
+          <h4>Tell us what you need</h4>
+          <p>Share your lifestyle, usage, and priorities in plain language.</p>
+        </div>
+      </div>
+      <div class="how-item">
+        <div class="how-num">2</div>
+        <div class="how-text">
+          <h4>Agent asks smart questions</h4>
+          <p>Agentforce closes gaps with 1–2 focused questions per turn.</p>
+        </div>
+      </div>
+      <div class="how-item">
+        <div class="how-num">3</div>
+        <div class="how-text">
+          <h4>Get your match</h4>
+          <p>A clear recommendation — then connect to a specialist or build online.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-footer">
+    <span class="hero-footer-note">Anonymous session · no login required · Privacy Policy</span>
+    <div class="powered-by">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+      </svg>
+      Built on <strong>Agentforce</strong> &nbsp;·&nbsp; Publicis Sapient × Jeep
+    </div>
+  </div>
+</div>
+
+<!-- ── Agentforce Embedded Messaging ── -->
+<script type='text/javascript'>
+  function initEmbeddedMessaging() {
+    try {
+      embeddedservice_bootstrap.settings.language = 'en_US';
+      embeddedservice_bootstrap.init(
+        '00DgL00000MV1Pl',
+        'Jeep_Advisor_Chat',
+        'https://orgfarm-945d2efc92-dev-ed.develop.my.site.com/ESWJeepAdvisorChat1779158718815',
+        {
+          scrt2URL: 'https://orgfarm-945d2efc92-dev-ed.develop.my.salesforce-scrt.com'
+        }
+      );
+    } catch (err) {
+      console.error('Error loading Embedded Messaging: ', err);
+    }
+  };
+</script>
+<script type='text/javascript'
+  src='https://orgfarm-945d2efc92-dev-ed.develop.my.site.com/ESWJeepAdvisorChat1779158718815/assets/js/bootstrap.min.js'
+  onload='initEmbeddedMessaging()'>
+</script>
+
+<script>
+  // Load hero background image gracefully
+  const heroBg = document.getElementById('hero-bg');
+  const testImg = new Image();
+  testImg.onload = () => { heroBg.style.opacity = '1'; };
+  testImg.onerror = () => { heroBg.style.display = 'none'; };
+  testImg.src = 'https://www.jeep.com/content/dam/fca-brands/na/jeep/en_us/bhp/hero/march-2026/revision/my26-jeep-bhp-hero-main-inc-wrangler-spring-desktop.jpg';
+
+  // Open Agentforce chat when CTA is clicked
+  function openChat() {
+    // Trigger the Agentforce embedded chat button
+    const chatBtn = document.querySelector('.helpButtonEnabled') ||
+                    document.querySelector('button[embeddedservice-chatheader_chatheader]') ||
+                    document.querySelector('.embeddedServiceSidebarMinimizedDefaultUI');
+    if (chatBtn) {
+      chatBtn.click();
+    } else {
+      // Fallback — try the bootstrap API directly
+      if (typeof embeddedservice_bootstrap !== 'undefined') {
+        embeddedservice_bootstrap.utilAPI.launchChat();
+      }
+    }
+  }
+</script>
+
+</body>
+</html>
